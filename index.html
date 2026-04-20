@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedrotec</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #050816;
+    color: white;
+}
+
+.neon {
+    color: #00eaff;
+    text-shadow: 0 0 5px #00eaff, 0 0 15px #00eaff, 0 0 30px #00eaff;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 2px solid #00eaff;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background: #01020a;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #00eaff;
+    padding: 12px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #00eaff;
+    color: black;
+}
+
+.section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+/* login */
+.login-box {
+    max-width: 300px;
+    margin: 30px auto;
+    background: #02030a;
+    padding: 20px;
+    border: 1px solid #00eaff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    background: black;
+    color: #00eaff;
+    border: none;
+    border-bottom: 1px solid #00eaff;
+}
+
+button {
+    margin-top: 5px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="neon">Pedrotec</h1>
+</header>
+
+<nav>
+    <button onclick="showTab('home')">Início</button>
+    <button onclick="showTab('sobre')">Sobre</button>
+    <button onclick="showTab('criadores')">Criadores</button>
+    <button onclick="showTab('noticias')">Notícias</button>
+    <button onclick="showTab('contato')">Contato</button>
+    <button onclick="showTab('restrito')">Área Restrita</button>
+</nav>
+
+<!-- Áreas públicas -->
+<div id="home" class="section active">
+    <h2 class="neon">Bem-vindo</h2>
+    <p>Site Pedrotec aberto ao público 🚀</p>
+</div>
+
+<div id="sobre" class="section">
+    <h2 class="neon">Sobre</h2>
+    <p>Um site focado em tecnologia e aprendizado.</p>
+</div>
+
+<div id="criadores" class="section">
+    <h2 class="neon">Criadores</h2>
+    <p>Criado por você 😎</p>
+</div>
+
+<div id="noticias" class="section">
+    <h2 class="neon">Notícias</h2>
+    <p>Novidades em breve...</p>
+</div>
+
+<div id="contato" class="section">
+    <h2 class="neon">Contato</h2>
+    <p>Email: pedrotec@email.com</p>
+</div>
+
+<!-- Área restrita -->
+<div id="restrito" class="section">
+    <h2 class="neon">Área Restrita</h2>
+
+    <!-- login -->
+    <div id="loginScreen" class="login-box">
+        <div id="loginArea">
+            <input type="text" id="loginUser" placeholder="Nome">
+            <input type="password" id="loginPass" placeholder="Senha">
+            <button onclick="login()">Entrar</button>
+            <p><a href="#" onclick="showRegister()">Criar conta</a></p>
+        </div>
+
+        <div id="registerArea" class="hidden">
+            <input type="text" id="regUser" placeholder="Nome">
+            <input type="password" id="regPass" placeholder="Senha">
+            <button onclick="register()">Criar</button>
+            <p><a href="#" onclick="showLogin()">Voltar</a></p>
+        </div>
+    </div>
+
+    <!-- conteúdo após login -->
+    <div id="painel" class="hidden">
+        <h3 class="neon">Em desenvolvimento</h3>
+        <p>Você entrou na área privada.</p>
+        <button onclick="logout()">Sair</button>
+    </div>
+</div>
+
+<script>
+let logado = false;
+
+// abas
+function showTab(tab) {
+    document.querySelectorAll(".section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    document.getElementById(tab).classList.add("active");
+}
+
+// login/register UI
+function showRegister() {
+    document.getElementById("loginArea").classList.add("hidden");
+    document.getElementById("registerArea").classList.remove("hidden");
+}
+
+function showLogin() {
+    document.getElementById("registerArea").classList.add("hidden");
+    document.getElementById("loginArea").classList.remove("hidden");
+}
+
+// cadastro
+function register() {
+    let user = regUser.value;
+    let pass = regPass.value;
+
+    if (!user || !pass) {
+        alert("Preencha tudo!");
+        return;
+    }
+
+    localStorage.setItem(user, pass);
+    alert("Conta criada!");
+    showLogin();
+}
+
+// login
+function login() {
+    let user = loginUser.value;
+    let pass = loginPass.value;
+
+    let stored = localStorage.getItem(user);
+
+    if (stored === pass) {
+        logado = true;
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("painel").classList.remove("hidden");
+    } else {
+        alert("Erro no login!");
+    }
+}
+
+// logout
+function logout() {
+    logado = false;
+    document.getElementById("painel").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
